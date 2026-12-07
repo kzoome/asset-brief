@@ -91,7 +91,8 @@ async def main(market: str = "all", session: str = "auto"):
                     # 회사가 직접 낸 공시가 가장 확실한 정보라 뉴스보다 앞에 둔다
                     news_data = dart_data + "\n\n" + news_data
             short_summary = await summarize_news_short(ticker, name, news_data,
-                                                       change_1d, kst_now.strftime('%Y-%m-%d'))
+                                                       change_1d, kst_now.strftime('%Y-%m-%d'),
+                                                       etf=etf_q is not None)
             scan_entries.append((name, ticker, weight, change_1d, price, currency, short_summary))
 
         except Exception as e:

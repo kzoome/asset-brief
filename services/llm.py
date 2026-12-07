@@ -78,9 +78,10 @@ async def summarize_news(ticker: str, name: str, news_data: str) -> str:
 
 
 async def summarize_news_short(ticker: str, name: str, news_data: str,
-                               change_1d: float, today: str) -> str:
+                               change_1d: float, today: str, etf: bool = False) -> str:
     """뉴스에서 핵심 사실 1문장을 빠르게 추출합니다.
     오늘 날짜와 실제 1D 등락률을 함께 넘겨 지난 기사 속 등락을 오늘 일로 쓰지 않게 합니다.
+    ETF는 지수·테마와의 연결이 드러나게 쓰도록 ETF 전용 프롬프트를 씁니다.
     gemini-3.5-flash-lite 재시도 소진 시 gemini-3.1-flash-lite로 폴백합니다.
     """
     gemini_client = get_gemini_client()
@@ -88,7 +89,7 @@ async def summarize_news_short(ticker: str, name: str, news_data: str,
         return ""
 
     asset_type = get_asset_type(ticker)
-    short_prompt_key = f"{asset_type}_SHORT"
+    short_prompt_key = "ETF_SHORT" if etf else f"{asset_type}_SHORT"
     system_instruction = SYSTEM_PROMPTS.get(short_prompt_key, SYSTEM_PROMPTS["US_STOCK_SHORT"])
 
     for model in ('gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'):
